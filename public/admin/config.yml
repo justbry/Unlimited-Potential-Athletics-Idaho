@@ -1,0 +1,98 @@
+backend:
+  name: github
+  repo: justbry/Unlimited-Potential-Athletics-Idaho
+  branch: main
+
+site_url: https://unlimited-potential-athletics-idaho.pages.dev
+display_url: https://unlimited-potential-athletics-idaho.pages.dev
+logo_url: /images/up-athletics-logo.jpg
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: siteSettings
+    label: Site Settings
+    files:
+      - name: main
+        label: Main Settings
+        file: src/content/siteSettings/main.json
+        fields:
+          - { label: Organization Name, name: organizationName, widget: string }
+          - { label: Mission, name: mission, widget: text }
+          - { label: Phone, name: phone, widget: string }
+          - { label: Secondary Phone, name: secondaryPhone, widget: string, required: false }
+          - { label: Email, name: email, widget: string }
+          - { label: Donate URL, name: donateUrl, widget: string }
+          - { label: Primary CTA Label, name: primaryCtaLabel, widget: string }
+          - { label: Primary CTA Link, name: primaryCtaLink, widget: string }
+          - { label: Secondary CTA Label, name: secondaryCtaLabel, widget: string }
+          - { label: Secondary CTA Link, name: secondaryCtaLink, widget: string }
+          - label: Social Links
+            name: socialLinks
+            widget: list
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: URL, name: url, widget: string }
+  - name: programs
+    label: Programs
+    folder: src/content/programs
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Image, name: image, widget: image }
+      - { label: Image Alt Text, name: imageAlt, widget: string }
+      - { label: Audience, name: audience, widget: string }
+      - { label: Location, name: location, widget: string }
+      - { label: Schedule Note, name: scheduleNote, widget: string }
+      - { label: Accessibility Notes, name: accessibilityNotes, widget: text }
+      - { label: Order, name: order, widget: number }
+      - { label: Body, name: body, widget: markdown }
+  - name: events
+    label: Events and Updates
+    folder: src/content/events
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Date, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Image, name: image, widget: image }
+      - { label: Image Alt Text, name: imageAlt, widget: string }
+      - { label: CTA Label, name: ctaLabel, widget: string }
+      - { label: CTA Link, name: ctaLink, widget: string }
+      - { label: Published, name: published, widget: boolean, default: true }
+      - { label: Body, name: body, widget: markdown }
+  - name: volunteer
+    label: Volunteer
+    files:
+      - name: main
+        label: Volunteer Page
+        file: src/content/volunteer/main.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Roles, name: roles, widget: list }
+          - { label: Requirements, name: requirements, widget: list }
+          - { label: Contact CTA Label, name: contactCtaLabel, widget: string }
+          - { label: Contact CTA Link, name: contactCtaLink, widget: string }
+          - { label: Body, name: body, widget: markdown }
+  - name: partners
+    label: Sponsors and Partners
+    folder: src/content/partners
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Logo, name: logo, widget: image, required: false }
+      - { label: Website, name: website, widget: string, required: false }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Sponsor Level, name: sponsorLevel, widget: string }
+      - { label: Order, name: order, widget: number }
+      - { label: Body, name: body, widget: markdown, required: false }

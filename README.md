@@ -1,43 +1,41 @@
-# Astro Starter Kit: Minimal
+# Unlimited Potential Athletics Website
+
+Astro 6 static website with Sveltia CMS content editing for Unlimited Potential Athletics.
+
+## Local Development
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Preview a production build:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run build
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## CMS
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+The CMS is available at `/admin`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+Sveltia CMS is configured for the GitHub backend with direct personal access token login. Before deployment, update `public/admin/config.yml`:
 
-## 🧞 Commands
+- Confirm the GitHub repository remains `justbry/Unlimited-Potential-Athletics-Idaho`.
+- Keep `branch: main` unless the production branch changes.
+- Replace the placeholder donate URL in `src/content/siteSettings/main.json`.
 
-All commands are run from the root of the project, from a terminal:
+Media uploaded through the CMS is stored in `public/uploads` and served from `/uploads`.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Content
 
-## 👀 Want to learn more?
+Editable launch content lives in:
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `src/content/siteSettings/main.json`
+- `src/content/programs`
+- `src/content/events`
+- `src/content/volunteer/main.md`
+- `src/content/partners`
+
+Temporary image assets were cropped from the provided brochure and can be replaced in `public/images`.

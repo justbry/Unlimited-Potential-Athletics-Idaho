@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import settings from '../content/siteSettings/main.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = settings.organizationName,
+  description = settings.mission,
+} = Astro.props;
+
+const navItems = [
+  { href: '/programs', label: 'Programs' },
+  { href: '/events', label: 'Events' },
+  { href: '/volunteer', label: 'Volunteer' },
+  { href: '/partners', label: 'Partners' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between gap-5 px-5 py-4 md:px-8" aria-label="Main navigation">
+        <a class="flex min-w-0 items-center gap-3 font-black text-[var(--color-ink)]" href="/">
+          <img class="h-12 w-12 rounded-md object-cover" src="/images/up-athletics-logo.jpg" alt="" />
+          <span class="leading-tight">Unlimited Potential<br class="hidden sm:block" /> Athletics</span>
+        </a>
+        <div class="hidden items-center gap-6 lg:flex">
+          {navItems.map((item) => <a class="nav-link" href={item.href}>{item.label}</a>)}
+        </div>
+        <div class="flex items-center gap-3">
+          <a class="hidden rounded-md px-4 py-2 font-bold text-[var(--color-blue)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-orange)] sm:inline-flex" href="/donate">Donate</a>
+          <a class="button button-primary !px-4 !py-2" href="/contact">Get involved</a>
+        </div>
+      </nav>
+      <div class="border-t border-black/10 px-5 py-3 lg:hidden">
+        <div class="mx-auto flex max-w-6xl flex-wrap gap-4 text-sm font-bold">
+          {navItems.map((item) => <a class="text-[var(--color-ink)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-orange)]" href={item.href}>{item.label}</a>)}
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="bg-[var(--color-ink)] text-white">
+      <div class="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-[1.3fr_.7fr] md:px-8">
+        <div>
+          <p class="text-2xl font-black">{settings.organizationName}</p>
+          <p class="mt-3 max-w-2xl leading-7 text-white/80">{settings.mission}</p>
+        </div>
+        <address class="not-italic leading-7 text-white/85">
+          <p><a href={`mailto:${settings.email}`}>{settings.email}</a></p>
+          <p><a href={`tel:${settings.phone.replaceAll('.', '')}`}>{settings.phone}</a></p>
+          {settings.secondaryPhone && <p><a href={`tel:${settings.secondaryPhone.replaceAll('.', '')}`}>{settings.secondaryPhone}</a></p>}
+        </address>
+      </div>
+    </footer>
+  </body>
+</html>

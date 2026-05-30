@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const partners = (await getCollection('partners')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Partners | Unlimited Potential Athletics">
+  <section class="page-hero">
+    <p class="eyebrow">Sponsors and partners</p>
+    <h1>Community support turns access into action.</h1>
+    <p>Donors, gyms, parks, nonprofits, and local partners help expand adaptive recreation across Idaho.</p>
+  </section>
+  <section class="section">
+    <div class="mx-auto grid max-w-6xl gap-5 px-5 md:grid-cols-2 md:px-8">
+      {partners.map((partner) => (
+        <article class="partner-row">
+          <img src={partner.data.logo ?? '/images/up-athletics-logo.jpg'} alt="" loading="lazy" />
+          <div>
+            <p class="text-sm font-bold uppercase text-[var(--color-orange)]">{partner.data.sponsorLevel}</p>
+            <h2>{partner.data.name}</h2>
+            <p>{partner.data.summary}</p>
+            {partner.data.website && <a href={partner.data.website}>Visit partner site</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

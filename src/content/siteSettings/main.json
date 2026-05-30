@@ -1,0 +1,22 @@
+{
+  "organizationName": "Unlimited Potential Athletics",
+  "mission": "Unlimited Potential Athletics helps individuals with disabilities build self-confidence, strength, perseverance, trust, and community through adaptive climbing and outdoor recreation.",
+  "phone": "208.358.5422",
+  "secondaryPhone": "208.731.1223",
+  "email": "up.athletics.idaho@gmail.com",
+  "donateUrl": "https://example.com/donate",
+  "primaryCtaLabel": "Get involved",
+  "primaryCtaLink": "/contact",
+  "secondaryCtaLabel": "Donate",
+  "secondaryCtaLink": "/donate",
+  "socialLinks": [
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/"
+    }
+  ]
+}

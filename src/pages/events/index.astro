@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const events = (await getCollection('events'))
+  .filter((event) => event.data.published)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="Events | Unlimited Potential Athletics">
+  <section class="page-hero">
+    <p class="eyebrow">Events and updates</p>
+    <h1>Program updates, orientations, and community events.</h1>
+    <p>Use this space for volunteer orientations, adaptive climbing events, summer camp notes, and partner announcements.</p>
+  </section>
+  <section class="section">
+    <div class="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-2 md:px-8">
+      {events.map((event) => (
+        <article class="event-card">
+          <img class="mb-5 h-56 w-full rounded-md object-cover" src={event.data.image} alt={event.data.imageAlt} loading="lazy" />
+          <p class="text-sm font-bold uppercase text-[var(--color-blue)]">{event.data.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</p>
+          <h2>{event.data.title}</h2>
+          <p>{event.data.summary}</p>
+          <a href={event.data.ctaLink}>{event.data.ctaLabel}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const volunteer = await getEntry('volunteer', 'main');
+if (!volunteer) throw new Error('Missing volunteer content');
+---
+
+<BaseLayout title="Volunteer | Unlimited Potential Athletics">
+  <section class="page-hero">
+    <p class="eyebrow">Volunteer</p>
+    <h1>{volunteer.data.title}</h1>
+    <p>{volunteer.data.intro}</p>
+  </section>
+  <section class="section">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[.9fr_1.1fr] md:px-8">
+      <img class="h-full min-h-96 w-full rounded-lg object-cover" src="/images/volunteer-team.jpg" alt="Volunteers and adaptive athletes gathered at a climbing gym." loading="lazy" />
+      <div class="grid gap-6">
+        <div class="info-panel">
+          <h2>Volunteer roles</h2>
+          <ul class="check-list">
+            {volunteer.data.roles.map((role) => <li>{role}</li>)}
+          </ul>
+        </div>
+        <div class="info-panel">
+          <h2>What helps</h2>
+          <ul class="check-list">
+            {volunteer.data.requirements.map((requirement) => <li>{requirement}</li>)}
+          </ul>
+          <a class="button button-primary mt-6" href={volunteer.data.contactCtaLink}>{volunteer.data.contactCtaLabel}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

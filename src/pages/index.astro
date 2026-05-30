@@ -1,17 +1,154 @@
 ---
+import { getCollection } from 'astro:content';
+import CallToAction from '../components/CallToAction.astro';
+import ProgramCard from '../components/ProgramCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import settings from '../content/siteSettings/main.json';
 
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+const events = (await getCollection('events'))
+  .filter((event) => event.data.published)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+const partners = (await getCollection('partners')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={`${settings.organizationName} | Adaptive climbing and community`}>
+  <section class="hero-section">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[1fr_.82fr] md:px-8 lg:py-24">
+      <div>
+        <p class="eyebrow">Adaptive climbing and community</p>
+        <h1 class="mt-4 max-w-4xl text-5xl font-black leading-[1.02] text-[var(--color-ink)] md:text-7xl">Unlocking Potential</h1>
+        <p class="mt-6 max-w-2xl text-xl leading-9 text-slate-800">{settings.mission}</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a class="button button-primary" href={settings.primaryCtaLink}>{settings.primaryCtaLabel}</a>
+          <a class="button button-secondary" href={settings.secondaryCtaLink}>{settings.secondaryCtaLabel}</a>
+        </div>
+      </div>
+      <div class="image-cutout">
+        <img src="/images/adaptive-climbing-hero.jpg" alt="A participant smiling while using adaptive climbing equipment in a gym." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <div class="section-heading">
+        <p class="eyebrow">Where to start</p>
+        <h2>Choose the path that fits you.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        <article class="info-panel border-t-[6px] border-[var(--color-blue)]">
+          <h3>For participants and families</h3>
+          <p>Ask about adaptive climbing, accessibility needs, schedules, and whether the program is a good fit.</p>
+          <a href="/contact">Start a conversation</a>
+        </article>
+        <article class="info-panel border-t-[6px] border-[var(--color-lime)]">
+          <h3>For volunteers</h3>
+          <p>Help athletes climb, check in for events, support belay teams, and keep the program consistent.</p>
+          <a href="/volunteer">Volunteer with us</a>
+        </article>
+        <article class="info-panel border-t-[6px] border-[var(--color-orange)]">
+          <h3>For donors and partners</h3>
+          <p>Fund direct program access, equipment, coordination, and future outdoor recreation opportunities.</p>
+          <a href="/partners">Partner with us</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-slate-50">
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <div class="section-heading">
+        <p class="eyebrow">Programs</p>
+        <h2>Challenge, support, and a place to grow.</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        {programs.map((program) => (
+          <ProgramCard
+            title={program.data.title}
+            summary={program.data.summary}
+            image={program.data.image}
+            imageAlt={program.data.imageAlt}
+            href="/programs"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[.9fr_1.1fr] md:px-8">
+      <img class="h-full min-h-80 w-full rounded-lg object-cover" src="/images/volunteer-team.jpg" alt="Volunteers and participants gathered at a climbing gym." loading="lazy" />
+      <div>
+        <p class="eyebrow">Powered by passion</p>
+        <h2 class="text-4xl font-black leading-tight text-[var(--color-ink)] md:text-5xl">Volunteer-powered care makes the program possible.</h2>
+        <p class="mt-5 text-lg leading-8 text-slate-700">The brochure describes a lean, focused program fueled by dedicated volunteers and community support. The site makes that action easy: get involved, donate, partner, or contact the team.</p>
+        <dl class="mt-8 grid gap-4 sm:grid-cols-3">
+          <div class="stat-card">
+            <dt>5,000+</dt>
+            <dd>annual volunteer hours</dd>
+          </div>
+          <div class="stat-card">
+            <dt>30</dt>
+            <dd>weekly climbers served</dd>
+          </div>
+          <div class="stat-card">
+            <dt>100%</dt>
+            <dd>program budget focused on access</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-slate-50">
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <div class="section-heading">
+        <p class="eyebrow">Updates</p>
+        <h2>Events and next steps.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        {events.map((event) => (
+          <article class="event-card">
+            <p class="text-sm font-bold uppercase text-[var(--color-blue)]">{event.data.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</p>
+            <h3>{event.data.title}</h3>
+            <p>{event.data.summary}</p>
+            <a href={event.data.ctaLink}>{event.data.ctaLabel}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <div class="section-heading">
+        <p class="eyebrow">Community support</p>
+        <h2>Built with local partners.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        {partners.map((partner) => (
+          <article class="partner-row">
+            <img src={partner.data.logo ?? '/images/up-athletics-logo.jpg'} alt="" loading="lazy" />
+            <div>
+              <p class="text-sm font-bold uppercase text-[var(--color-orange)]">{partner.data.sponsorLevel}</p>
+              <h3>{partner.data.name}</h3>
+              <p>{partner.data.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CallToAction
+    eyebrow="Get involved"
+    title="Your help opens the next route."
+    text="Volunteer, donate, ask about participation, or connect us with a community partner."
+    primaryLabel="Get involved"
+    primaryHref="/contact"
+    secondaryLabel="Donate"
+    secondaryHref="/donate"
+  />
+</BaseLayout>

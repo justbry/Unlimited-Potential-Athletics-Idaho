@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import settings from '../content/siteSettings/main.json';
+---
+
+<BaseLayout title="Donate | Unlimited Potential Athletics">
+  <section class="page-hero">
+    <p class="eyebrow">Donate</p>
+    <h1>Fuel adaptive sports access.</h1>
+    <p>Every contribution supports adaptive climbing, participant access, volunteer coordination, equipment, and future outdoor recreation opportunities.</p>
+    <a class="button button-primary mt-8" href={settings.donateUrl}>Donate now</a>
+  </section>
+  <section class="section">
+    <div class="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-3 md:px-8">
+      <div class="info-panel">
+        <h2>Focused budget</h2>
+        <p>The program is designed to keep resources close to activities, participants, and coordination.</p>
+      </div>
+      <div class="info-panel">
+        <h2>Volunteer leverage</h2>
+        <p>Volunteer support helps a lean budget serve more athletes with consistent care.</p>
+      </div>
+      <div class="info-panel">
+        <h2>Future access</h2>
+        <p>Donations help grow climbing, kayaking, biking, skiing, and other adaptive adventure opportunities.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

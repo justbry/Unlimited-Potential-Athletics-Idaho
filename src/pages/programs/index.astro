@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import ProgramCard from '../../components/ProgramCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Programs | Unlimited Potential Athletics">
+  <section class="page-hero">
+    <p class="eyebrow">Programs</p>
+    <h1>Adaptive climbing today. More accessible adventure ahead.</h1>
+    <p>Programs are designed to meet athletes where they are, then help them grow through trust, movement, community, and challenge.</p>
+  </section>
+  <section class="section">
+    <div class="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-2 md:px-8">
+      {programs.map((program) => (
+        <article class="overflow-hidden rounded-lg border border-black/10 bg-white shadow-sm">
+          <ProgramCard title={program.data.title} summary={program.data.summary} image={program.data.image} imageAlt={program.data.imageAlt} href="/contact" />
+          <div class="grid gap-4 border-t border-black/10 p-6 text-slate-700">
+            <p><strong>Audience:</strong> {program.data.audience}</p>
+            <p><strong>Location:</strong> {program.data.location}</p>
+            <p><strong>Schedule:</strong> {program.data.scheduleNote}</p>
+            <p><strong>Accessibility:</strong> {program.data.accessibilityNotes}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

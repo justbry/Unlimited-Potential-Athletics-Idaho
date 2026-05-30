@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import settings from '../content/siteSettings/main.json';
+---
+
+<BaseLayout title="Get involved | Unlimited Potential Athletics">
+  <section class="page-hero">
+    <p class="eyebrow">Get involved</p>
+    <h1>Tell us how you want to connect.</h1>
+    <p>Reach out about participation, volunteering, donating, sponsorships, events, or adaptive recreation partnerships.</p>
+  </section>
+  <section class="section">
+    <div class="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[.9fr_1.1fr] md:px-8">
+      <div class="info-panel">
+        <h2>Contact</h2>
+        <p><strong>Email:</strong> <a href={`mailto:${settings.email}`}>{settings.email}</a></p>
+        <p><strong>Coordinator:</strong> <a href={`tel:${settings.phone.replaceAll('.', '')}`}>{settings.phone}</a></p>
+        {settings.secondaryPhone && <p><strong>Board president:</strong> <a href={`tel:${settings.secondaryPhone.replaceAll('.', '')}`}>{settings.secondaryPhone}</a></p>}
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <article class="info-panel">
+          <h2>Participants and families</h2>
+          <p>Ask about adaptive climbing, access needs, schedules, and whether the program is a good fit.</p>
+          <a href={`mailto:${settings.email}?subject=Participant%20or%20family%20inquiry`}>Email the team</a>
+        </article>
+        <article class="info-panel">
+          <h2>Volunteer or partner</h2>
+          <p>Reach out about volunteering, donations, sponsorships, gym partnerships, or upcoming events.</p>
+          <a href={`mailto:${settings.email}?subject=Get%20involved%20with%20UP%20Athletics`}>Get involved by email</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
